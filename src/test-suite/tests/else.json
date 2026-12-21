@@ -31,6 +31,27 @@
       },
       "instance": 5,
       "errors": []
+    },
+    {
+      "description": "else without if",
+      "compatibility": "7",
+      "schema": {
+        "type": "string",
+        "else": { "minLength": 3 }
+      },
+      "instance": 42,
+      "errors": [
+        {
+          "messageId": "type-message",
+          "messageParams": {
+            "count": 1,
+            "type": "string",
+            "expectedTypes": { "or": ["string"] }
+          },
+          "instanceLocation": "#",
+          "schemaLocations": ["#/type"]
+        }
+      ]
     }
   ]
 }
