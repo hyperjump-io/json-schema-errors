@@ -175,6 +175,112 @@
           "schemaLocations": ["#/allOf/1/minimum"]
         }
       ]
+    },
+    {
+      "description": "minimum with equal exclusive bound",
+      "compatibility": "6",
+      "schema": {
+        "minimum": 5,
+        "exclusiveMinimum": 5
+      },
+      "instance": 4,
+      "errors": [
+        {
+          "messageId": "exclusiveMinimum-message",
+          "messageParams": {
+            "exclusiveMinimum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/exclusiveMinimum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "minimum with equal exclusive bound across allOf",
+      "compatibility": "6",
+      "schema": {
+        "allOf": [
+          {
+            "minimum": 5
+          },
+          {
+            "exclusiveMinimum": 5
+          }
+        ]
+      },
+      "instance": 4,
+      "errors": [
+        {
+          "messageId": "exclusiveMinimum-message",
+          "messageParams": {
+            "exclusiveMinimum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/1/exclusiveMinimum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "minimum with equal exclusive bound in draft-04",
+      "compatibility": "=4",
+      "schema": {
+        "allOf": [
+          {
+            "minimum": 5
+          },
+          {
+            "minimum": 5,
+            "exclusiveMinimum": true
+          }
+        ]
+      },
+      "instance": 4,
+      "errors": [
+        {
+          "messageId": "exclusiveMinimum-message",
+          "messageParams": {
+            "exclusiveMinimum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/1/minimum",
+            "#/allOf/1/exclusiveMinimum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "minimum preserves first exclusive bound in draft-04",
+      "compatibility": "=4",
+      "schema": {
+        "allOf": [
+          {
+            "minimum": 5,
+            "exclusiveMinimum": true
+          },
+          {
+            "minimum": 5
+          }
+        ]
+      },
+      "instance": 4,
+      "errors": [
+        {
+          "messageId": "exclusiveMinimum-message",
+          "messageParams": {
+            "exclusiveMinimum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/0/minimum",
+            "#/allOf/0/exclusiveMinimum"
+          ]
+        }
+      ]
     }
   ]
 }

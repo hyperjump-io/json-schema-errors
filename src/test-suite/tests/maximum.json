@@ -178,6 +178,112 @@
           "schemaLocations": ["#/allOf/1/maximum"]
         }
       ]
+    },
+    {
+      "description": "maximum with equal exclusive bound",
+      "compatibility": "6",
+      "schema": {
+        "maximum": 5,
+        "exclusiveMaximum": 5
+      },
+      "instance": 6,
+      "errors": [
+        {
+          "messageId": "exclusiveMaximum-message",
+          "messageParams": {
+            "exclusiveMaximum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/exclusiveMaximum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "maximum with equal exclusive bound across allOf",
+      "compatibility": "6",
+      "schema": {
+        "allOf": [
+          {
+            "maximum": 5
+          },
+          {
+            "exclusiveMaximum": 5
+          }
+        ]
+      },
+      "instance": 6,
+      "errors": [
+        {
+          "messageId": "exclusiveMaximum-message",
+          "messageParams": {
+            "exclusiveMaximum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/1/exclusiveMaximum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "maximum with equal exclusive bound in draft-04",
+      "compatibility": "=4",
+      "schema": {
+        "allOf": [
+          {
+            "maximum": 5
+          },
+          {
+            "maximum": 5,
+            "exclusiveMaximum": true
+          }
+        ]
+      },
+      "instance": 6,
+      "errors": [
+        {
+          "messageId": "exclusiveMaximum-message",
+          "messageParams": {
+            "exclusiveMaximum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/1/maximum",
+            "#/allOf/1/exclusiveMaximum"
+          ]
+        }
+      ]
+    },
+    {
+      "description": "maximum preserves first exclusive bound in draft-04",
+      "compatibility": "=4",
+      "schema": {
+        "allOf": [
+          {
+            "maximum": 5,
+            "exclusiveMaximum": true
+          },
+          {
+            "maximum": 5
+          }
+        ]
+      },
+      "instance": 6,
+      "errors": [
+        {
+          "messageId": "exclusiveMaximum-message",
+          "messageParams": {
+            "exclusiveMaximum": "5"
+          },
+          "instanceLocation": "#",
+          "schemaLocations": [
+            "#/allOf/0/maximum",
+            "#/allOf/0/exclusiveMaximum"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -32,7 +32,7 @@ const maximumErrorHandler = {
       }
 
       const exclusiveMaximum = /** @type number */ (normalizedErrors["https://json-schema.org/keyword/exclusiveMaximum"][schemaLocation].value);
-      if (exclusiveMaximum < lowestMaximum) {
+      if (exclusiveMaximum < lowestMaximum || (exclusiveMaximum === lowestMaximum && !isExclusive)) {
         lowestMaximum = exclusiveMaximum;
         isExclusive = true;
         schemaLocations = [schemaLocation];
@@ -45,7 +45,7 @@ const maximumErrorHandler = {
       }
 
       const [maximum, exclusive] = /** @type [number, boolean] */ (normalizedErrors["https://json-schema.org/keyword/draft-04/maximum"][schemaLocation].value);
-      if (maximum < lowestMaximum) {
+      if (maximum < lowestMaximum || (maximum === lowestMaximum && exclusive && !isExclusive)) {
         lowestMaximum = maximum;
         isExclusive = exclusive;
         schemaLocations = [schemaLocation];

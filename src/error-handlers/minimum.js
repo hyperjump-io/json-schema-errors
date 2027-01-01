@@ -33,7 +33,7 @@ const minimumErrorHandler = {
 
       const exclusiveMinimum = /** @type number */ (normalizedErrors["https://json-schema.org/keyword/exclusiveMinimum"][schemaLocation].value);
 
-      if (exclusiveMinimum > highestMinimum) {
+      if (exclusiveMinimum > highestMinimum || (exclusiveMinimum === highestMinimum && !isExclusive)) {
         highestMinimum = exclusiveMinimum;
         isExclusive = true;
         schemaLocations = [schemaLocation];
@@ -46,7 +46,7 @@ const minimumErrorHandler = {
       }
 
       const [minimum, exclusive] = /** @type [number, boolean] */ (normalizedErrors["https://json-schema.org/keyword/draft-04/minimum"][schemaLocation].value);
-      if (minimum > highestMinimum) {
+      if (minimum > highestMinimum || (minimum === highestMinimum && exclusive && !isExclusive)) {
         highestMinimum = minimum;
         isExclusive = exclusive;
         schemaLocations = [schemaLocation];
